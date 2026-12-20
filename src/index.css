@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --qb-bg: #000000;
+  --qb-surface: #09090b;
+  --qb-elevated: #18181b;
+  --qb-card: #1a1b22;
+  --qb-card-alt: #1e1f26;
+  --qb-border: rgba(255, 255, 255, 0.1);
+  --qb-indigo: #818cf8;
+  --qb-indigo-hover: #6366f1;
+  --qb-cyan: #00d2ff;
+  --qb-sky: #0ea5e9;
+  --qb-text: #ffffff;
+  --qb-muted: #a1aaab;
+  --qb-muted-alt: #c6c5d5;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--qb-bg);
+    color: var(--qb-text);
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'DM Serif Display', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00d2ff;
+    outline-offset: 2px;
+  }
+}
+
+.qb-card {
+  background-color: #1a1b22;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+}
+
+.qb-card-alt {
+  background-color: #1e1f26;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+}
+
+.qb-live-glow {
+  box-shadow: 0 0 20px rgba(0, 210, 255, 0.22);
+}
+
+/* Subtle dot/stripe patterns so phase/state never rely on color alone */
+.qb-pattern-diagonal {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.14) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+
+.qb-pattern-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
